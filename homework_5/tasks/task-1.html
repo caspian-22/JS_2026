@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/matifandy8/NeoBrutalismCSS/dist/index.min.css" />
+    <link rel="stylesheet" href="/JS_2026/css/reset.css" />
+    <link rel="stylesheet" href="/JS_2026/css/index.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&family=Space+Mono:wght@400;700&display=swap"
+        rel="stylesheet">
+    <link rel="icon" type="image/x-icon" href="/favicon.png">
+    <title>Задача 1</title>
+    <style>
+        .nb-card {
+            max-width: 50%;
+        }
+
+        .casino-holder {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            height: 200px;
+        }
+
+        .casino {
+            border: 3px solid #000;
+            box-shadow: 5px 5px 0 0 #000;
+            padding: 20px;
+            font-size: 42px;
+            min-width: 100px;
+        }
+
+        .task {
+            justify-content: center;
+            align-items: center;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="wrapper">
+        <main class="content">
+            <div class="content__container flex-body">
+                <article class="nb-card no-hover">
+                    <div class="nb-card-content">
+                        <h4 class="nb-card-title">Задача 1</h4>
+                        <p class="nb-card-text text-card">Ігровий автомат. Випадково вибираємо зображення у 3 позиціях.
+                            Вибір у кожній позиції вибирається як одне з чотирьох зображень. Вивести ці зображення і
+                            повідомити виграш користувача (три перших зображення 100 грн, три других – 200, три третіх –
+                            500, три четвертих зображення – 1000грн)</p>
+                    </div>
+                </article>
+                <script>
+                    if (confirm("Почати тестування")) {
+                        const goldenPlate = "📀";
+                        const silverPlate = "💿";
+                        const diamond = "💎";
+                        const money = "💰";
+                        let result, prize = "";
+                        document.write('<div class="no-hover nb-w-full task">')
+                        document.write(`<div class="casino-holder">`)
+                        for (let i = 0; i < 3; i++) {
+                            result = 1 + Math.floor(Math.random() * 4)
+                            switch (result) {
+                                case 1:
+                                    document.write(`<div class="casino">${silverPlate}</div>`)
+                                    prize += 1
+                                    break;
+                                case 2:
+                                    document.write(`<div class="casino">${goldenPlate}</div>`)
+                                    prize += 2
+                                    break;
+                                    break;
+                                case 3:
+                                    document.write(`<div class="casino">${money}</div>`)
+                                    prize += 3
+                                    break;
+                                case 4:
+                                    document.write(`<div class="casino">${diamond}</div>`)
+                                    prize += 4
+                                    break;
+                                default:
+                                    break;
+                            }
+
+                        }
+                        document.write(`</div>`)
+                        let finalPrize = getPrizeMoney(prize)
+                        document.write(`<br>`)
+                        document.write(`Ви виграли ${finalPrize} гривень!`)
+
+                        document.write(`</div>`)
+                    }
+
+                    function getPrizeMoney(prize) {
+                        let result
+                        switch (prize) {
+                            case "111":
+                                result = 100
+                                break;
+                            case "222":
+                                result = 200
+                                break;
+                            case "333":
+                                result = 500
+                                break;
+                            case "444":
+                                result = 1000
+                                break;
+                            default:
+                                result = 0
+                                break;
+                        }
+                        return result
+                    }
+
+                </script>
+            </div>
+        </main>
+    </div>
+</body>
+
+</html>

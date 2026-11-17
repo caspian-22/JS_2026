@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/matifandy8/NeoBrutalismCSS/dist/index.min.css" />
+    <link rel="stylesheet" href="/JS_2026/css/reset.css" />
+    <link rel="stylesheet" href="/JS_2026/css/index.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&family=Space+Mono:wght@400;700&display=swap"
+        rel="stylesheet">
+    <link rel="icon" type="image/x-icon" href="/favicon.png">
+    <title>Задача 4</title>
+</head>
+
+<body>
+    <div class="wrapper">
+        <main class="content">
+            <div class="content__container flex-body">
+                <article class="nb-card no-hover">
+                    <div class="nb-card-content">
+                        <h4 class="nb-card-title">Задача 4</h4>
+                        <p class="nb-card-text text-card">Користувач загадує число. За 3 спроби комп’ютер намагається
+                            вгадати число користувача (використати confirm).
+                        </p>
+
+
+                    </div>
+                </article>
+                <script>
+                    if (confirm("Вам треба загадати число від 1 до 10. У комп'ютера буде 3 спроби, щоб вгадати.Використовуйте консоль для підказок")) {
+                        const userNumber = parseInt(prompt("Загадайте ваше число, від 1 до 10:", 10))
+                        let compWin;
+                        const badGuesses = []
+                        let guesses = 1
+                        do {
+                            let compNumber = 1 + Math.floor(Math.random() * 10)
+                            while (badGuesses.includes(compNumber)) {
+                                compNumber = 1 + Math.floor(Math.random() * 10)
+                            }
+                            let compGuess = confirm(`Ви загадали число ${compNumber}. Так чи ні ?`)
+                            if (compGuess) {
+                                alert("Ви перемогли!")
+                                compWin = true
+                                break
+                            } else {
+                                const message = (guesses < 3) ? `Я спробую ще раз! Лишилось ${3 - guesses} спроби.` : "Не маю більше спроб, я програв";
+                                console.log(`Комп'ютер пробує число ${compNumber}`)
+                                alert(message)
+                                guesses++
+                                badGuesses.push(compNumber)
+                            }
+                        } while (guesses <= 3)
+                        document.write('<div class="no-hover nb-w-full task">')
+                        if (compWin) document.write(`Комп'ютер вгадав число ${userNumber} з ${guesses} спроби`)
+                        else document.write(`Комп'ютер програв. Загадане вами число -  ${userNumber}`)
+                        document.write(`</div>`)
+                    }
+                </script>
+            </div>
+        </main>
+    </div>
+</body>
+
+</html>

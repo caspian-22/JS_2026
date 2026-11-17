@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/matifandy8/NeoBrutalismCSS/dist/index.min.css" />
+    <link rel="stylesheet" href="/JS_2026/css/reset.css" />
+    <link rel="stylesheet" href="/JS_2026/css/index.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&family=Space+Mono:wght@400;700&display=swap"
+        rel="stylesheet">
+    <link rel="icon" type="image/x-icon" href="/favicon.png">
+    <title>Задача 5</title>
+</head>
+
+<body>
+    <div class="wrapper">
+        <main class="content">
+            <div class="content__container flex-body">
+                <article class="nb-card no-hover">
+                    <div class="nb-card-content">
+                        <h4 class="nb-card-title">Задача 5</h4>
+                        <p class="nb-card-text text-card">Користувач поступово вводить прибуток магазину за кожен день
+                            протягом N тижнів. Знайти загальну величину прибутку та вивести величину прибутку протягом
+                            кожного окремого
+                            тижня.</p>
+                    </div>
+
+                </article>
+                <script>
+                    if (confirm("Почати тестування")) {
+                        const weeksAmount = parseInt(prompt("Введіть кількість тижнів", 2))
+                        let totalSum = 0;
+                        document.write(` <div class="no-hover nb-w-full task">`)
+                        for (let j = 1; j <= weeksAmount; j++) {
+                            let weekSum = 0;
+                            for (let i = 1; i <= 7; i++) {
+                                let dayProfit = parseInt(prompt(`Введіть прибуток за ${i} день ${j} тижня`, 10))
+                                weekSum += dayProfit
+                            }
+                            document.write(`Прибуток за ${j} тиждень - ${weekSum}<br>`)
+                            totalSum += weekSum
+                        }
+                        document.write("Повна сума - " + totalSum)
+                        document.write(`</div>`)
+                    }
+                </script>
+            </div>
+    </div>
+    </main>
+    </div>
+</body>
+
+</html>

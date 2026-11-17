@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/matifandy8/NeoBrutalismCSS/dist/index.min.css" />
+    <link rel="stylesheet" href="/JS_2026/css/reset.css" />
+    <link rel="stylesheet" href="/JS_2026/css/index.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&family=Space+Mono:wght@400;700&display=swap"
+        rel="stylesheet">
+    <link rel="icon" type="image/x-icon" href="/favicon.png">
+    <title>Задача 2</title>
+    <style>
+        .task {
+            display: flex;
+            flex-direction: row;
+            justify-content: center;
+            gap: 30px;
+        }
+
+        table td {
+            padding: 10px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="wrapper">
+        <main class="content">
+            <div class="content__container flex-body">
+                <article class="nb-card no-hover">
+                    <div class="nb-card-content">
+                        <h4 class="nb-card-title">Задача 2</h4>
+                        <p class="nb-card-text text-card">Вивести 3 таблиці (по 3 рядки і 3 стовпці у кожній) за
+                            зразком.
+                        </p>
+
+                    </div>
+                </article>
+                <script>
+                    if (confirm("Почати тестування")) {
+                        document.write(`<div class="container no-hover nb-w-full task">`)
+                        document.write(` <table style="border: 1px solid black">`)
+                        document.write(`<tr>`)
+                        for (let i = 1; i <= 27; i++) {
+                            document.write(`<td style="border: 1px solid black">${i}</td>`)
+                            if (i < 27) {
+                                if (i % 9 === 0) {
+                                    document.write(`</tr>`)
+                                    document.write(`</table>`)
+                                    document.write(` <table style="border: 1px solid black">`)
+                                    document.write(`<tr>`)
+                                }
+                                else if (i % 3 == 0) {
+                                    document.write(`</tr>`)
+                                    document.write(`<tr>`)
+                                } else {
+                                    continue
+                                }
+                            } else document.write(`</tr>`)
+                        }
+                        document.write(`</table>`)
+                        document.write(`</div>`)
+                    }
+                </script>
+            </div>
+        </main>
+    </div>
+</body>
+
+</html>
