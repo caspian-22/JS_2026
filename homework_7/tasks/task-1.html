@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/matifandy8/NeoBrutalismCSS/dist/index.min.css" />
+    <link rel="stylesheet" href="/JS_2026/css/reset.css" />
+    <link rel="stylesheet" href="/JS_2026/css/index.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&family=Space+Mono:wght@400;700&display=swap"
+        rel="stylesheet">
+    <link rel="icon" type="image/x-icon" href="/favicon.png">
+    <title>Задача 1</title>
+</head>
+
+<body>
+    <div class="wrapper">
+        <main class="content">
+            <div class="content__container flex-body">
+                <article class="nb-card no-hover">
+                    <div class="nb-card-content">
+                        <h4 class="nb-card-title">Задача 1</h4>
+                        <p class="nb-card-text text-card">Створити функцію, яка для 3 заданих чисел знаходить одночасно
+                            декілька результатів: кількість парних, кількість додатних, кількість більших за 100.</p>
+                    </div>
+
+                </article>
+                <script>
+                    const numver1 = parseInt(prompt(`Введіть перше число`, -1))
+                    const numver2 = parseInt(prompt(`Введіть друге число`, 2))
+                    const numver3 = parseInt(prompt(`Введіть третє число`, 101))
+
+                    const getEvenCount = (num) => (num % 2 === 0) ? true : false
+                    const getPositiveCount = (num) => (num > 0) ? true : false
+                    const getBiggerYhan100 = (num) => (num > 100) ? true : false
+
+                    function mainFunc(...args) {
+                        let evenCount = 0, positiveCount = 0, biggerThan100Count = 0
+                        for (let index = 0; index < args.length; index++) {
+                            if (getEvenCount(args[index])) evenCount++
+                            if (getPositiveCount(args[index])) positiveCount++
+                            if (getBiggerYhan100(args[index])) biggerThan100Count++
+                        }
+                        return [evenCount, positiveCount, biggerThan100Count]
+                    }
+
+                    const resultArr = mainFunc(numver1, numver2, numver3)
+
+                    document.write(`<div class="no-hover nb-w-full task">`)
+                    document.write(`<p>Кількість парних чисел -- ${resultArr[0]}</p>`)
+                    document.write(`<p>Кількість додатніх чисел -- ${resultArr[1]}</p>`)
+                    document.write(`<p>Кількість  чисел більших за 100 -- ${resultArr[2]}</p>`)
+                    document.write(`</div>`)
+                </script>
+            </div>
+    </div>
+    </main>
+    </div>
+</body>
+
+</html>

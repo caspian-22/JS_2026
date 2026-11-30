@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/matifandy8/NeoBrutalismCSS/dist/index.min.css" />
+    <link rel="stylesheet" href="/JS_2026/css/reset.css" />
+    <link rel="stylesheet" href="/JS_2026/css/index.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&family=Space+Mono:wght@400;700&display=swap"
+        rel="stylesheet">
+    <link rel="icon" type="image/x-icon" href="/favicon.png">
+    <title>Задача 2</title>
+</head>
+<style>
+    .task {
+        display: flex;
+        justify-content: space-between;
+    }
+</style>
+
+<body>
+    <div class="wrapper">
+        <main class="content">
+            <div class="content__container flex-body">
+                <article class="nb-card no-hover">
+                    <div class="nb-card-content">
+                        <h4 class="nb-card-title">Задача 2</h4>
+                        <p class="nb-card-text text-card">Дано покази температур (довільна кількість).
+                            Розробити функцію, яка дозволить знайти середнє значення для додатних показів
+                            температури.
+                        </p>
+
+                    </div>
+                </article>
+                <script>
+                    function countMediumTemp(...args) {
+                        let tempCount = 0, mediumTemp = 0
+                        for (let index = 0; index < args.length; index++) {
+                            if (args[index] > 0) {
+                                tempCount++
+                                mediumTemp += args[index]
+                            }
+                        }
+                        return mediumTemp / tempCount
+                    }
+
+                    document.write(`<div class="no-hover nb-w-full task"><div>`)
+                    document.write(`<p>Довільна послідовність температур: </p>`)
+                    document.write(`<p>4, 9, -2, -6, 0, 11, 3, -9, -1, 6, -14, 2, 0, -3, 8</p></div>`)
+                    document.write(`<p> Середнє значення додатних температур: ${countMediumTemp(14, 9, -2, -6, 0, 11, 3, -9, -1, 6, -14, 2, 0, -3, 8).toFixed(2)}</p>`);
+                    document.write(`</div>`)
+                </script>
+            </div>
+        </main>
+    </div>
+</body>
+
+</html>
