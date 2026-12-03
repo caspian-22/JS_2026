@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/matifandy8/NeoBrutalismCSS/dist/index.min.css" />
+    <link rel="stylesheet" href="/JS_2026/css/reset.css" />
+    <link rel="stylesheet" href="/JS_2026/css/index.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&family=Space+Mono:wght@400;700&display=swap"
+        rel="stylesheet">
+    <link rel="icon" type="image/x-icon" href="/favicon.png">
+    <title>Задача 4</title>
+</head>
+<style>
+    .nb-card {
+        min-width: 50%;
+    }
+
+    .content__container {
+        max-width: 1350px !important;
+    }
+
+    ol {
+        padding-left: 30px;
+    }
+</style>
+
+<body>
+    <div class="wrapper">
+        <main class="content">
+            <div class="content__container flex-body">
+                <article class="nb-card no-hover">
+                    <div class="nb-card-content">
+                        <h4 class="nb-card-title">Задача 4</h4>
+                        <p class="nb-card-text text-card">Дано послідовність платіжок протягом року. Знайти
+                            сумарну кількість грошей за:
+                        <ol>
+                            <li> за весь рік;</li>
+                            <li> у першій половині року;</li>
+                            <li> у другій половині року;</li>
+                            <li> за літо;</li>
+                            <li> за ІІ квартал;</li>
+                            <li> за парні місяці (з парними номерами);</li>
+                            <li> за місяці, які є початковими у сезоні (весна, літо, осінь, зима).</li>
+                        </ol>
+                        </p>
+                    </div>
+
+                </article>
+                <script>
+                    const payments = [20, 30, 15, 28, 44, 22, 39, 61, 50, 19, 46, 33]
+
+                    const findSumForPeriod = function (array, start, end) {
+                        let sum = 0
+                        for (let i = start; i <= end; i++) {
+                            sum += array[i]
+                        }
+                        return sum
+                    }
+
+                    const findEvenMonthSum = function (array) {
+                        let sum = 0
+                        for (let i = 0; i < array.length; i++) {
+                            if ((i + 1) % 2 === 0) sum += array[i]
+                        }
+                        return sum
+                    }
+                    const findFirstInSeasonSum = function (array) {
+                        let sum = 0
+                        for (let i = 2; i < array.length; i += 3) {
+                            sum += array[i]
+                        }
+                        return sum
+                    }
+
+                    const fullYear = findSumForPeriod(payments, 0, 11)
+                    const firstHalfYear = findSumForPeriod(payments, 0, 5)
+                    const secondHalfYear = findSumForPeriod(payments, 6, 11)
+                    const summer = findSumForPeriod(payments, 5, 7)
+                    const secondKvartal = findSumForPeriod(payments, 3, 5)
+                    const evenMonths = findEvenMonthSum(payments)
+                    const firstInSeason = findFirstInSeasonSum(payments)
+
+
+                    document.write(`<div class="no-hover nb-w-full task">`)
+                    document.write(`<p>Масив платіжок: ${payments}</p>`)
+                    document.write(`<p>Платіжки за рік: ${fullYear}</p>`)
+                    document.write(`<p>Платіжки за першу половину року: ${firstHalfYear}</p>`)
+                    document.write(`<p>Платіжки за другу половину року: ${secondHalfYear}</p>`)
+                    document.write(`<p>Платіжки за літо: ${summer}</p>`)
+                    document.write(`<p>Платіжки за другий квартал: ${secondKvartal}</p>`)
+                    document.write(`<p>Платіжки за парні місяці: ${evenMonths}</p>`)
+                    document.write(`<p>Платіжки за перші місяці пір року: ${firstInSeason}</p>`)
+                    document.write(`</div>`)
+                </script>
+            </div>
+    </div>
+    </main>
+    </div>
+</body>
+
+</html>

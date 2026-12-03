@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/matifandy8/NeoBrutalismCSS/dist/index.min.css" />
+    <link rel="stylesheet" href="/JS_2026/css/reset.css" />
+    <link rel="stylesheet" href="/JS_2026/css/index.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&family=Space+Mono:wght@400;700&display=swap"
+        rel="stylesheet">
+    <link rel="icon" type="image/x-icon" href="/favicon.png">
+    <title>Задача 5</title>
+</head>
+<style>
+    .nb-card {
+        min-width: 100%;
+    }
+
+    .content__container {
+        max-width: 1350px !important;
+    }
+
+    ul li {
+        list-style-type: disc !important;
+
+    }
+
+    ul {
+        padding-left: 20px;
+    }
+
+    .text-card {
+        margin-bottom: 10px !important;
+    }
+
+    .flex-body {
+        flex-direction: column;
+        gap: 30px;
+    }
+</style>
+
+<body>
+    <div class="wrapper">
+        <main class="content">
+            <div class="content__container flex-body">
+                <article class="nb-card no-hover">
+                    <div class="nb-card-content">
+                        <h4 class="nb-card-title">Задача 5</h4>
+                        <p class="nb-card-text text-card">Дано масив, який зберігає кількість відвідувачів
+                            магазину протягом тижня. Вивести на екран:
+                        <ul>
+                            <li> номери днів, протягом яких кількість відвідувачів була меншою за 20;</li>
+                            <li> номери днів, коли кількість відвідувачів була мінімальною;</li>
+                            <li> номери днів, коли кількість відвідувачів була максимальною;</li>
+                            <li> загальну кількість клієнтів у робочі дні та окремо загальну кількість днів на
+                                вихідних.</li>
+                        </ul>
+                        </p>
+                    </div>
+
+                </article>
+                <script>
+                    const shopClientsArr = [14, 25, 12, 30, 12, 65, 58]
+
+                    function getDayNumsLesserThenX(array, x) {
+                        let days = []
+                        for (let i = 0; i < array.length; i++) {
+                            if (array[i] < x) days.push(i + 1)
+                        }
+                        return days
+                    }
+
+                    function getMinNum(array) {
+                        let min = array[0]
+                        for (let i = 0; i <= array.length; i++) {
+                            if (min > array[i]) min = array[i]
+                        }
+                        return min
+                    }
+                    function getMaxNum(array) {
+                        let max = array[0]
+                        for (let i = 1; i <= array.length; i++) {
+                            if (max < array[i]) max = array[i]
+                        }
+                        return max
+                    }
+
+                    function getIndexOfDay(array, num) {
+                        let indexArr = []
+                        for (let i = 0; i < array.length; i++) {
+                            if (num === array[i]) indexArr.push(i + 1)
+                        }
+                        return indexArr
+                    }
+
+                    function getSumOfArrElements(array, startIndex, endIndex) {
+                        let sum = 0
+                        for (let i = startIndex; i <= endIndex; i++) {
+                            sum += array[i]
+                        }
+                        return sum
+                    }
+                    const min = getMinNum(shopClientsArr)
+                    const max = getMaxNum(shopClientsArr)
+
+                    const visitorsLesser20 = getDayNumsLesserThenX(shopClientsArr, 20)
+                    const minimumDays = getIndexOfDay(shopClientsArr, min)
+                    const maximumDays = getIndexOfDay(shopClientsArr, max)
+                    const usualVisitorsSum = getSumOfArrElements(shopClientsArr, 0, 4)
+                    const weekendVisitorsSum = getSumOfArrElements(shopClientsArr, 5, 6)
+
+
+                    document.write(`<div class="no-hover nb-w-full task">`)
+                    document.write(`Масив даних: ${shopClientsArr}<br>`)
+                    document.write(`Дні коли відвідувачів було менше ніж 20: ${visitorsLesser20}<br>`)
+                    document.write(`Дні коли відвідувачів була мінімальна кількість: ${minimumDays}<br>`)
+                    document.write(`Дні коли відвідувачів була максимальна кількість: ${maximumDays}<br>`)
+                    document.write(`Загальна кількість відвідувачів у робочі дні: ${usualVisitorsSum}<br>`)
+                    document.write(`Загальна кількість відвідувачів у вихідні: ${weekendVisitorsSum}<br>`)
+                    document.write(`</div>`)
+                </script>
+            </div>
+    </div>
+    </main>
+    </div>
+</body>
+
+</html>

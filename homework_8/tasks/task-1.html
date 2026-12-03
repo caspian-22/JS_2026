@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/matifandy8/NeoBrutalismCSS/dist/index.min.css" />
+    <link rel="stylesheet" href="/JS_2026/css/reset.css" />
+    <link rel="stylesheet" href="/JS_2026/css/index.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&family=Space+Mono:wght@400;700&display=swap"
+        rel="stylesheet">
+    <link rel="icon" type="image/x-icon" href="/favicon.png">
+    <title>Задача 1</title>
+</head>
+
+<body>
+    <div class="wrapper">
+        <main class="content">
+            <div class="content__container flex-body">
+                <article class="nb-card no-hover">
+                    <div class="nb-card-content">
+                        <h4 class="nb-card-title">Задача 1</h4>
+                        <p class="nb-card-text text-card"> Дано масив, який містить оцінки з К предметів.
+                            Знайти середній бал і з’ясувати до якої категорії він відноситься (відмінник, двійочник (має
+                            хоча би одну двійку),хорошист (оцінки добре і відмінно), трійочник(є хоча би одна трійка)).
+                        </p>
+                    </div>
+
+                </article>
+                <script>
+                    const scoresArr = [5, 4, 3, 5, 4]
+
+                    const findNumber = function (arr, num) {
+                        for (let i = 0; i < arr.length; i++) {
+                            if (arr[i] === num) return true
+                        }
+                    }
+
+                    const getSum = arr => {
+                        let sum = 0
+                        for (let i = 0; i < arr.length; i++) {
+                            sum += arr[i]
+                        }
+                        return sum
+                    }
+                    const getCategory = function (array) {
+                        const isTwo = findNumber(array, 2)
+                        const isThree = findNumber(array, 3)
+                        const isFour = findNumber(array, 4)
+
+                        if (isTwo) return "двійочник"
+                        else if (isThree) return "трійочник"
+                        else if (isFour) return "хорошист"
+                        else return "відмінник"
+                    }
+
+                    const mediumScore = getSum(scoresArr) / scoresArr.length
+                    const category = getCategory(scoresArr)
+
+                    document.write(`<div class="no-hover nb-w-full task">`)
+                    document.write(`Оцінки: ${scoresArr}<br>`)
+                    document.write(`Середній бал: ${mediumScore}<br>`)
+                    document.write(`Категорія: ${category}`)
+                    document.write(`</div>`)
+                </script>
+            </div>
+    </div>
+    </main>
+    </div>
+</body>
+
+</html>

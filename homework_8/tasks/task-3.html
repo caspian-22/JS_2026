@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/matifandy8/NeoBrutalismCSS/dist/index.min.css" />
+    <link rel="stylesheet" href="/JS_2026/css/reset.css" />
+    <link rel="stylesheet" href="/JS_2026/css/index.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&family=Space+Mono:wght@400;700&display=swap"
+        rel="stylesheet">
+    <link rel="icon" type="image/x-icon" href="/favicon.png">
+    <title>Задача 3</title>
+</head>
+
+<body>
+    <div class="wrapper">
+        <main class="content">
+            <div class="content__container flex-body">
+                <article class="nb-card no-hover">
+                    <div class="nb-card-content">
+                        <h4 class="nb-card-title">Задача 3</h4>
+                        <p class="nb-card-text text-card">Морський бій. Користувач вводить кількість клітинок
+                            одновимірного масиву та кількість одиночних кораблів.
+                            Комп’ютер довільно розміщує ці одиночні кораблі у масиві по один у клітинці
+                            (якщо у клітинці 0, то клітинка пуста, якщо 1 – то це означає, що там є корабель.
+                            Користувач вводить номер клітинки, куди стріляє. Гра продовжується до тих пір, поки не
+                            будуть потоплені усі кораблі.</p>
+                    </div>
+
+                </article>
+                <script>
+                    const cellsAmount = parseInt(prompt(`Введіть кількість клітинок`, 10))
+                    const shipAmount = parseInt(prompt(`Введіть кількість кораблів`, 4))
+
+                    const field = new Array(cellsAmount).fill(0)
+
+                    const isInArray = function (array, num) {
+                        for (let i = 0; i < array.length; i++) {
+                            if (array[i] === num) return true
+                        }
+                        return false
+                    }
+
+                    function generateArrayOfShips(shipAmount) {
+                        let shipPlace, checkArr = []
+                        while (true) {
+                            if (checkArr.length === shipAmount) break
+                            else {
+                                shipPlace = Math.floor(Math.random() * (field.length))
+                                if (isInArray(checkArr, shipPlace)) continue
+                                checkArr.push(shipPlace)
+                            }
+                        }
+                        return checkArr
+                    }
+
+                    const checkArr = generateArrayOfShips(shipAmount)
+
+                    for (let index = 0; index < checkArr.length; index++) {
+                        let fieldIndex = checkArr[index]
+                        field[fieldIndex] = 1
+                    }
+                    let shipsCount = shipAmount
+
+                    while (shipsCount > 0) {
+                        const shoot = parseInt(prompt(`Введіть координати пострілу від 0 до ${field.length - 1}`))
+                        if (field[shoot] === 1) {
+                            shipsCount--
+                            if (shipsCount !== 0) alert(`Ви потопили корабель! Залишилось ${shipsCount}`)
+                            else alert(`Ви потопили всі кораблі!`)
+                        }
+                    }
+                </script>
+            </div>
+    </div>
+    </main>
+    </div>
+</body>
+
+</html>

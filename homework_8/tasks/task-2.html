@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/matifandy8/NeoBrutalismCSS/dist/index.min.css" />
+    <link rel="stylesheet" href="/JS_2026/css/reset.css" />
+    <link rel="stylesheet" href="/JS_2026/css/index.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&family=Space+Mono:wght@400;700&display=swap"
+        rel="stylesheet">
+    <link rel="icon" type="image/x-icon" href="/favicon.png">
+    <title>Задача 2</title>
+</head>
+
+<body>
+    <div class="wrapper">
+        <main class="content">
+            <div class="content__container flex-body">
+                <article class="nb-card no-hover">
+                    <div class="nb-card-content">
+                        <h4 class="nb-card-title">Задача 2</h4>
+                        <p class="nb-card-text text-card">Дано одновимірний масив, у якому зберігається певна виграшна
+                            сума
+                            (елементи заповнюються випадковим чином значеннями від -500 до 500).
+                            Надаючи користувачу можливість вибирати номери елементів (поки він не відмовиться).
+                            Знаходити сумарний виграш.</p>
+                    </div>
+
+                </article>
+                <script>
+                    alert("Слідкуйте за перебігом гри в консолі!")
+                    const generateArray = function () {
+                        const arrayLength = 1 + Math.floor(Math.random() * 30)
+                        const array = new Array(arrayLength)
+                        for (let i = 0; i < array.length; i++) {
+                            const randomNumber = Math.floor(Math.random() * 1001) - 500
+                            array[i] = randomNumber
+                        }
+                        return array
+                    }
+
+                    const prizeArr = generateArray()
+                    let sum = 0
+                    while (true) {
+                        const playerPrize = parseInt(prompt(`Виберіть номер від 0 до ${prizeArr.length - 1}`));
+                        if (isNaN(playerPrize)) break
+                        sum += prizeArr[playerPrize]
+                        console.log(`Наразі ваш виграш складає ${sum} грн`)
+                    }
+
+                    document.write(`<div class="no-hover nb-w-full task">`)
+                    document.write(`<p>Остаточний виграш: ${sum} грн</p>`);
+                    document.write(`</div>`)
+                </script>
+            </div>
+    </div>
+    </main>
+    </div>
+</body>
+
+</html>
