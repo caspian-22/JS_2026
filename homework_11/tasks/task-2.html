@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/matifandy8/NeoBrutalismCSS/dist/index.min.css" />
+    <link rel="stylesheet" href="/JS_2026/css/reset.css" />
+    <link rel="stylesheet" href="/JS_2026/css/index.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&family=Space+Mono:wght@400;700&display=swap"
+        rel="stylesheet">
+    <link rel="icon" type="image/x-icon" href="/favicon.png">
+    <title>Задача 2</title>
+</head>
+<style>
+    .full {
+        max-width: 100% !important;
+    }
+
+    .flex-body {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .small-tasks {
+        display: block;
+        column-count: 2;
+        column-gap: 20px;
+
+    }
+
+    .small-tasks>article {
+        break-inside: avoid;
+        margin-bottom: 20px;
+        display: inline-block;
+        width: 100%;
+    }
+
+    .task {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .task-content {
+        display: flex;
+        gap: 15px;
+
+    }
+
+    .subarray {
+        font-weight: 500;
+        font-size: 18px;
+    }
+
+    h3 {
+        line-height: 90%;
+        margin-bottom: 10px;
+    }
+
+    .sum-p {
+        margin-top: 10px;
+    }
+
+    .task-arr {
+        display: grid;
+        grid-template-columns: repeat(8, 55px);
+        grid-template-rows: auto;
+        gap: 10px;
+        max-width: 500px;
+    }
+
+    .no-hover {
+        height: auto
+    }
+
+    /* .task p {
+        display: inline;
+    } */
+</style>
+
+<body>
+    <div class="wrapper">
+        <main class="content">
+            <div class="content__container flex-body">
+                <article class="nb-card no-hover full">
+                    <div class="nb-card-content">
+                        <h4 class="nb-card-title">Задача 2</h4>
+                        <p class="nb-card-text text-card ">
+                            Дано інформацію про прибуток К магазинів протягом тижня. Знайти:
+                        </p>
+                        <div class="array-holder"></div>
+                    </div>
+
+                </article>
+                <div class="small-tasks nb-grid-2">
+                    <article class=" no-hover">
+                        <div class="nb-card-content task">
+                            <p class="nb-card-text text-card ">
+                                Загальний прибуток кожного масиву за тиждень:
+                            </p>
+                            <div class="task-content">
+                                <div class="task-answer">
+
+                                </div>
+                            </div>
+
+                        </div>
+                    </article>
+                    <article class="no-hover">
+                        <div class="nb-card-content task">
+                            <p class="nb-card-text text-card ">
+                                Загальний прибуток усіх магазинів по дням:
+                            </p>
+                            <div class="task-content">
+                                <div class="task-answer">
+
+                                </div>
+                            </div>
+
+                        </div>
+                    </article>
+                    <article class=" no-hover">
+                        <div class="nb-card-content task">
+                            <p class="nb-card-text text-card ">
+                                Загальний прибуток за робочі дні:
+                            </p>
+                            <div class="task-content">
+                                <div class="task-answer">
+
+                                </div>
+                            </div>
+
+                        </div>
+                    </article>
+                    <article class=" no-hover">
+                        <div class="nb-card-content task">
+                            <p class="nb-card-text text-card ">
+                                Загальний прибуток за вихідні дні:
+                            </p>
+                            <div class="task-content">
+                                <div class="task-answer">
+
+                                </div>
+                            </div>
+
+                        </div>
+                    </article>
+                    <article class=" no-hover">
+                        <div class="nb-card-content task">
+                            <p class="nb-card-text text-card ">
+                                Максимальний прибуток за середу:
+                            </p>
+                            <div class="task-content">
+                                <div class="task-answer">
+
+                                </div>
+                            </div>
+
+                        </div>
+                    </article>
+                    <article class=" no-hover">
+                        <div class="nb-card-content task">
+                            <p class="nb-card-text text-card ">
+                                Cформувати загальний список (одновимірний масив) зі значенням, які більші за 200
+                            </p>
+                            <div class="task-content">
+                                <div class="task-arr"></div>
+                            </div>
+
+                        </div>
+                    </article>
+                    <article class=" no-hover">
+                        <div class="nb-card-content task">
+                            <p class="nb-card-text text-card ">
+                                Відсортувати кожен тиждень за зростанням
+                            </p>
+                            <div class="task-content">
+                                <div class="task-answer">
+
+                                </div>
+                            </div>
+
+                        </div>
+                    </article>
+                    <article class=" no-hover">
+                        <div class="nb-card-content task">
+                            <p class="nb-card-text text-card ">
+                                Відсортувати тижні (рядки) за спаданням максимального елементи у цьому тижні (рядку),
+                                тобто при порівнянні рядків потрібно порівнювати максимальні елементи у кожному з цих
+                                рядків.
+                            </p>
+                            <div class="task-content">
+                                <div class="task-answer">
+
+                                </div>
+                            </div>
+
+                        </div>
+                    </article>
+                    <article class=" no-hover">
+                        <div class="nb-card-content task">
+                            <p class="nb-card-text text-card ">
+                                Упорядкувати тижні (рядки) за спаданням суми елементів у рядку (тобто при порівнянні
+                                двох рядків треба знайти суму кожного з рядків і порівнювати ці суми, на основі цих сум
+                                буде зрозуміло, який з елементів повинен іти раніше).
+                            </p>
+                            <div class="task-content">
+                                <div class="task-answer">
+
+                                </div>
+                            </div>
+
+                        </div>
+                    </article>
+                </div>
+                <script src="js/task2.js"></script>
+            </div>
+    </div>
+    </main>
+    </div>
+</body>
+
+</html>

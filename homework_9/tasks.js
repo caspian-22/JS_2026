@@ -26,8 +26,8 @@ document.write(`</div></article>`)
 
     const elementsNumber2 = parseInt(prompt(`Задача 2. Введіть кількість елементів:`, 8))
 
-    const newArr = new Array(elementsNumber).fill(1)
-    const halfLength = Math.floor(elementsNumber / 2)
+    const newArr = new Array(elementsNumber2).fill(1)
+    const halfLength = Math.floor(elementsNumber2 / 2)
 
     for (let i = halfLength; i < newArr.length; i++) {
         newArr[i] = 7

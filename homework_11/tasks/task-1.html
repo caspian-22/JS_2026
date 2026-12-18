@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/matifandy8/NeoBrutalismCSS/dist/index.min.css" />
+    <link rel="stylesheet" href="/JS_2026/css/reset.css" />
+    <link rel="stylesheet" href="/JS_2026/css/index.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&family=Space+Mono:wght@400;700&display=swap"
+        rel="stylesheet">
+    <link rel="icon" type="image/x-icon" href="/favicon.png">
+    <title>Задача 1</title>
+</head>
+<style>
+    .full {
+        max-width: 100% !important;
+    }
+
+    .flex-body {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .illustration {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: 100px 100px;
+        border: 2px solid rgb(2, 7, 8);
+        min-width: 230px;
+    }
+
+    .illustration div {
+        width: 100%;
+        height: 100%;
+        border: 2px solid rgb(2, 7, 8);
+    }
+
+    .marked {
+        background-color: #ffd23f;
+    }
+
+    .task {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .task-content {
+        display: flex;
+        gap: 15px;
+
+    }
+
+    .subarray {
+        font-weight: 500;
+        font-size: 18px;
+    }
+
+    h3 {
+        line-height: 90%;
+        margin-bottom: 10px;
+    }
+
+    .sum-p {
+        margin-top: 10px;
+    }
+
+    .task-answer {}
+</style>
+
+<body>
+    <div class="wrapper">
+        <main class="content">
+            <div class="content__container flex-body">
+                <article class="nb-card no-hover full">
+                    <div class="nb-card-content">
+                        <h4 class="nb-card-title">Задача 1</h4>
+                        <p class="nb-card-text text-card "> Дано двовимірний масив. Знайти суми елементів у вказаній
+                            області
+                            (зафарбована
+                            область охоплює відповідну половину рядків і стовпців)
+                        </p>
+                        <div class="array-holder"></div>
+                    </div>
+
+                </article>
+                <div class="small-tasks nb-grid-2">
+                    <article class=" no-hover">
+                        <div class="nb-card-content task">
+                            <p class="nb-card-text text-card ">Номери рядків від 0 до половини, стовпці від 0 до
+                                половини
+                            </p>
+                            <div class="task-content">
+                                <div class="illustration">
+                                    <div class="marked"></div>
+                                    <div></div>
+                                    <div></div>
+                                    <div></div>
+                                </div>
+                                <div class="task-answer">
+                                    <h3>Шуканий підмасив</h3>
+                                    <div class="subarray"></div>
+                                    <p class="sum-p">Сума елементів: <span class="sum"></span></p>
+                                </div>
+                            </div>
+
+                        </div>
+
+                    </article>
+                    <article class=" no-hover">
+                        <div class="nb-card-content task">
+                            <p class="nb-card-text text-card ">Номери рядків від 0 до половини, стовпці від половини до
+                                кінця
+                            </p>
+                            <div class="task-content">
+                                <div class="illustration">
+                                    <div></div>
+                                    <div class="marked"></div>
+                                    <div></div>
+                                    <div></div>
+                                </div>
+                                <div class="task-answer">
+                                    <h3>Шуканий підмасив</h3>
+                                    <div class="subarray"></div>
+                                    <p class="sum-p">Сума елементів: <span class="sum"></span></p>
+                                </div>
+                            </div>
+
+                        </div>
+
+                    </article>
+                    <article class=" no-hover">
+                        <div class="nb-card-content task">
+                            <p class="nb-card-text text-card ">Номери рядків від половини до кінця, стовпці від 0 до
+                                половини
+                            </p>
+                            <div class="task-content">
+                                <div class="illustration">
+                                    <div></div>
+                                    <div></div>
+                                    <div class="marked"></div>
+                                    <div></div>
+                                </div>
+                                <div class="task-answer">
+                                    <h3>Шуканий підмасив</h3>
+                                    <div class="subarray"></div>
+                                    <p class="sum-p">Сума елементів: <span class="sum"></span></p>
+                                </div>
+                            </div>
+
+                        </div>
+
+                    </article>
+                    <article class=" no-hover">
+                        <div class="nb-card-content task">
+                            <p class="nb-card-text text-card ">Номери рядків від половини до кінця , стовпці від
+                                половини до кінця
+                            </p>
+                            <div class="task-content">
+                                <div class="illustration">
+                                    <div></div>
+                                    <div></div>
+                                    <div></div>
+                                    <div class="marked"></div>
+
+                                </div>
+                                <div class="task-answer">
+                                    <h3>Шуканий підмасив</h3>
+                                    <div class="subarray"></div>
+                                    <p class="sum-p">Сума елементів: <span class="sum"></span></p>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+                    <article class=" no-hover">
+                        <div class="nb-card-content task">
+                            <p class="nb-card-text text-card ">Знайти суму парних рядків
+                            </p>
+                            <div class="task-content">
+                                <div class="task-answer">
+                                    <p class="sum-p">Сума елементів: <span class="sum"></span></p>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+                    <article class=" no-hover">
+                        <div class="nb-card-content task">
+                            <p class="nb-card-text text-card ">Знайти суму непарних стовпців
+                            </p>
+                            <div class="task-content">
+                                <div class="task-answer">
+                                    <p class="sum-p">Сума елементів: <span class="sum"></span></p>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+                    <article class=" no-hover">
+                        <div class="nb-card-content task">
+                            <p class="nb-card-text text-card ">У парних рядках знайти суму непарних стовпців, у непарних
+                                суму парних стовпців.
+                            </p>
+                            <div class="task-content">
+                                <div class="task-answer">
+                                    <p class="sum-p">Сума непарних елементів у парних рядках: <span class="sum"></span>
+                                    </p>
+                                    <p class="sum-p">Сума парних елементів у непарних рядках: <span class="sum"></span>
+                                    </p>
+                                    <p class="sum-p">Сума усіх вищезазначених елементів: <span class="sum"></span></p>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+                <script src="js/task1.js"></script>
+            </div>
+    </div>
+    </main>
+    </div>
+</body>
+
+</html>
