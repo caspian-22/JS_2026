@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- <link rel="stylesheet" href="https://unpkg.com/neobrutalismcss@latest" /> -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/matifandy8/NeoBrutalismCSS/dist/index.min.css" />
+    <link rel="stylesheet" href="../css/reset.css" />
+    <link rel="stylesheet" href="../css/index.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&family=Space+Mono:wght@400;700&display=swap"
+        rel="stylesheet">
+    <link rel="icon" type="image/x-icon" href="/favicon.png">
+    <title>Homework 12</title>
+</head>
+<style>
+    .nb-card {
+        max-width: 100% !important;
+        min-width: 0;
+    }
+
+    .grid-2 {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(200px, 1fr));
+        gap: 20px;
+    }
+
+    .wrap {
+        min-width: 0;
+        overflow-wrap: break-word;
+        text-wrap: wrap;
+        display: inline;
+    }
+
+    .task {
+        height: fit-content;
+        margin-bottom: 30px;
+    }
+
+    .task h2 {
+        margin-bottom: 20px;
+    }
+
+    .arr-holder {
+        font-size: 20px;
+        margin-bottom: 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .sorted {
+        font-size: 18px;
+        transform: scale(0);
+        min-height: 0px;
+        display: none;
+        padding: 20px 0px;
+    }
+
+    .sorted td {
+        border: 2px solid black;
+        text-align: center;
+        padding: 10px;
+    }
+
+    .expand {
+        transform: scale(1);
+        transition: transform 0.3s ease;
+        display: block;
+        height: 100%;
+    }
+
+    .exp-btn {
+        background-color: transparent;
+        width: 30px;
+        height: 30px;
+
+    }
+
+    .exp-btn img {
+        width: 100%;
+        height: 100%;
+        transition: transform 0.3s ease;
+    }
+
+    .btn-container {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        /* justify-content: center; */
+    }
+
+    .btn-container span {
+        line-height: fit-content;
+    }
+
+    .rotate {
+        transform: rotate(90deg);
+
+    }
+
+    .holder {
+        display: flex;
+        justify-content: space-between;
+
+    }
+
+    .sundays-count {
+        display: flex;
+        gap: 40px;
+    }
+
+    .count {
+        color: red;
+    }
+</style>
+
+<body>
+    <div class="wrapper">
+        <header class="header">
+            <div class="header__container">
+                <div class="nb-marquee blo">
+                    <div class="nb-marquee-content">
+                        <span>Homework 10</span>
+                        <span>Sorting algorithms</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+        <main class="page">
+            <div class="page__homework homework">
+                <div class="homework__container">
+                    <div class="homework__body">
+                        <div class="task">
+                            <h2>Задача 1. Дано масив 30 випадкових цілих чисел. Підрахувати скільки було обмінів під час
+                                сортування бульбашкою</h2>
+                            <div class="arr-holder">
+                                <div>
+                                    <p>Початковий масив</p>
+                                    <div class="start-arr"></div>
+                                </div>
+                                <div>
+                                    <p>Відсортований масив</p>
+                                    <div class="final-arr"></div>
+                                </div>
+                            </div>
+                            <div class="expanded-block">
+                                <div class="holder">
+                                    <span class="totlal-count"></span>
+                                    <div class="btn-container">
+                                        <span>Показати перші 10 ітерацій сортування</span>
+                                        <button onclick="toggleIterationTable(event)" class="exp-btn">
+                                            <img src="src/01.svg" alt="">
+                                        </button>
+                                    </div>
+
+                                </div>
+                                <table class="sorted"></table>
+                            </div>
+                        </div>
+                        <div class="task">
+                            <h2>Задача 2. Дано масив 30 випадкових цілих чисел. Підрахувати скільки було обмінів під час
+                                сортування змішуванням.</h2>
+                            <div class="arr-holder">
+                                <div>
+                                    <p>Початковий масив</p>
+                                    <div class="start-arr"></div>
+                                </div>
+                                <div>
+                                    <p>Відсортований масив</p>
+                                    <div class="final-arr"></div>
+                                </div>
+                            </div>
+                            <div class="expanded-block">
+                                <div class="holder">
+                                    <span class="totlal-count"></span>
+                                    <div class="btn-container">
+                                        <span>Показати перші 10 ітерацій сортування</span>
+                                        <button onclick="toggleIterationTable(event)" class="exp-btn">
+                                            <img src="src/01.svg" alt="">
+                                        </button>
+                                    </div>
+
+                                </div>
+                                <table class="sorted"></table>
+                            </div>
+                        </div>
+                        <div class="task">
+                            <h2>Задача 3. Дано масив 30 випадкових цілих чисел. Підрахувати скільки було обмінів під час
+                                сортування включеннями.</h2>
+                            <div class="arr-holder">
+                                <div>
+                                    <p>Початковий масив</p>
+                                    <div class="start-arr"></div>
+                                </div>
+                                <div>
+                                    <p>Відсортований масив</p>
+                                    <div class="final-arr"></div>
+                                </div>
+                            </div>
+                            <div class="expanded-block">
+                                <div class="holder">
+                                    <span class="totlal-count"></span>
+                                    <div class="btn-container">
+                                        <span>Показати перші 10 ітерацій сортування</span>
+                                        <button class="exp-btn">
+                                            <img src="src/01.svg" alt="">
+                                        </button>
+                                    </div>
+
+                                </div>
+                                <table class="sorted"></table>
+                            </div>
+                        </div>
+                        <div class="task">
+                            <h2>Задача 5. Дано масив імен. Застосовуючи відповідне сортування та бінарний пошук
+                                визначити, чи є у масиві ім’я «Olga» і під яким індексом.</h2>
+                            <div class="arr-holder">
+                                <div>
+                                    <p>Початковий масив</p>
+                                    <div class="start-arr"></div>
+                                </div>
+                                <div>
+                                    <p>Відсортований масив</p>
+                                    <div class="final-arr"></div>
+                                </div>
+                            </div>
+                            <div class="is-element"></div>
+                            <div class="expanded-block">
+                                <div class="holder">
+                                    <span class="totlal-count"></span>
+                                    <div class="btn-container">
+                                        <span>Показати перші 10 ітерацій сортування</span>
+                                        <button class="exp-btn">
+                                            <img src="src/01.svg" alt="">
+                                        </button>
+                                    </div>
+
+                                </div>
+                                <table class="sorted"></table>
+                            </div>
+                        </div>
+                        <div class="task">
+                            <h2>Задача 6. Дано масив імен. Застосовуючи відповідне сортування та бінарний пошук
+                                визначити, чи є у масиві ім’я довжиною 5 символів і під яким індексом.</h2>
+                            <div class="arr-holder">
+                                <div>
+                                    <p>Початковий масив</p>
+                                    <div class="start-arr"></div>
+                                </div>
+                                <div>
+                                    <p>Відсортований масив</p>
+                                    <div class="final-arr"></div>
+                                </div>
+                            </div>
+                            <div class="is-element"></div>
+                            <div class="expanded-block">
+                                <div class="holder">
+                                    <span class="totlal-count"></span>
+                                    <div class="btn-container">
+                                        <span>Показати перші 10 ітерацій сортування</span>
+                                        <button class="exp-btn">
+                                            <img src="src/01.svg" alt="">
+                                        </button>
+                                    </div>
+
+                                </div>
+                                <table class="sorted"></table>
+                            </div>
+                        </div>
+                        <div class="task">
+                            <h2>Задача 7. Сформувати двовимірний масив (4*8) з номерами днів (описати окремий тип для
+                                днів). Заповнити його випадковим чином. Підрахувати для кожного рядка кількість неділь.
+                            </h2>
+                            <div class="arr-holder">
+                                <div>
+                                    <p>Початковий масив</p>
+                                    <div class="start-arr"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <script src="javascript/tasks.js"></script>
+                    </div>
+                </div>
+        </main>
+    </div>
+</body>
+
+</html>
